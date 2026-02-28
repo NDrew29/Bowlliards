@@ -859,6 +859,36 @@ function init6BallGhost(){
   setNote('Ready. Click “Start / New Rack” to begin.');
 }
 
+// ===== Flipper Bluetooth Keyboard Controls =====
+document.addEventListener("keydown", function (e) {
+
+  // Only activate on 6 Ball Ghost page
+  if (document.body.dataset.page !== "ghost6") return;
+
+  switch (e.key) {
+
+    case "1":
+      document.getElementById("g6_startRack")?.click();
+      break;
+
+    case "2":
+      document.getElementById("g6_ballMade")?.click();
+      break;
+
+    case "3":
+      document.getElementById("g6_missFoul")?.click();
+      break;
+
+    case "4":
+      document.getElementById("g6_undo")?.click();
+      break;
+
+    case "0":
+      document.getElementById("g6_resetSession")?.click();
+      break;
+  }
+});
+
 /* ============================================================
    3-Ball Run-Out Drill (fixed Run-out? column)
    ============================================================ */
