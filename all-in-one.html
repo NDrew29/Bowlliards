@@ -141,11 +141,23 @@ function render() {
     });
   });
   $('history').replaceChildren();
-  state.history.slice().reverse().forEach(item => {
+  state.history.map((item, index) => ({ item, index })).reverse().forEach(({ item, index }) => {
     const li = document.createElement('li');
     li.textContent = item.date + ' · ' + (item.mode === 'practice'
       ? 'Level practice: ' + item.start + ' → ' + item.level
       : 'AO 100: ' + score(item.attempts) + ' points') + ' · ' + item.attempts.length + ' racks';
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'tbtn stop';
+    remove.textContent = 'Delete';
+    remove.setAttribute('aria-label', 'Delete session: ' + li.textContent);
+    remove.addEventListener('click', () => {
+      if (!window.confirm('Delete this past session?\n' + li.firstChild.textContent)) return;
+      state.history.splice(index, 1);
+      save();
+      render();
+    });
+    li.append(' ', remove);
     $('history').append(li);
   });
 }
